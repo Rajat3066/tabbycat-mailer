@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tabbycat Mailer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="header">
+    <h1>Tabbycat Mailer</h1>
+    <div class="tabs">
+      <button class="tab active" data-tab="auth">Account</button>
+      <button class="tab" data-tab="compose">Compose</button>
+      <button class="tab" data-tab="preview">Preview</button>
+      <button class="tab" data-tab="send">Send</button>
+    </div>
+  </div>
+
+  <!-- AUTH TAB -->
+  <div id="auth" class="tab-content active">
+    <div id="loggedOut">
+      <p class="hint" style="margin-bottom: 12px;">Login with your Gmail account to send emails. Participants will see the event name as the sender.</p>
+      <label>Event Name (shown as sender)</label>
+      <input type="text" id="eventName" placeholder="e.g. Viv 2025" />
+      <button id="loginBtn" class="btn primary">Login with Google</button>
+      <p id="authStatus" class="status"></p>
+    </div>
+    <div id="loggedIn" style="display:none;">
+      <div class="account-card">
+        <div class="account-info">
+          <div id="accountName" class="p-name"></div>
+          <div id="accountEmail" class="p-email"></div>
+        </div>
+        <button id="logoutBtn" class="btn danger">Logout</button>
+      </div>
+      <label style="margin-top: 12px;">Event Name (shown as sender)</label>
+      <input type="text" id="eventNameLoggedIn" placeholder="e.g. Viv 2025" />
+      <button id="saveEventName" class="btn primary">Save</button>
+      <p id="eventNameStatus" class="status"></p>
+    </div>
+  </div>
+
+  <!-- COMPOSE TAB -->
+  <div id="compose" class="tab-content">
+    <label>Email Subject</label>
+    <input type="text" id="subject" placeholder="Your Private URL for the Tournament" />
+    <label>Email Body</label>
+    <p class="hint">Use <code>{name}</code> and <code>{private_url}</code> as placeholders. Add all your links directly in the body.</p>
+    <textarea id="body" rows="12" placeholder="Hi {name},&#10;&#10;Here is your private URL: {private_url}&#10;&#10;WhatsApp Group: https://...&#10;Discord: https://...&#10;Clash Form: https://..."></textarea>
+    <button id="saveCompose" class="btn primary">Save Template</button>
+    <p id="composeStatus" class="status"></p>
+  </div>
+
+  <!-- PREVIEW TAB -->
+  <div id="preview" class="tab-content">
+    <button id="loadParticipants" class="btn primary">Load Participants</button>
+    <p id="previewStatus" class="status"></p>
+    <div id="participantList"></div>
+  </div>
+
+  <!-- SEND TAB -->
+  <div id="send" class="tab-content">
+    <button id="sendEmails" class="btn send">Send All Emails</button>
+    <div id="progressBar">
+      <div id="progressFill"></div>
+    </div>
+    <p id="sendStatus" class="status"></p>
+    <div id="sendLog"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

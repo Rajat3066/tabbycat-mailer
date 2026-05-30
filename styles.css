@@ -1,0 +1,233 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 420px;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: #f0f0f0;
+  padding: 0;
+}
+
+.header {
+  background: #1a1a2e;
+  padding: 16px;
+  border-bottom: 2px solid #7c3aed;
+}
+
+.header h1 {
+  font-size: 18px;
+  color: #a78bfa;
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #2d2d44;
+  color: #a0a0b0;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.tab.active {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.tab-content {
+  display: none;
+  padding: 16px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab-content.active {
+  display: flex;
+}
+
+label {
+  font-size: 13px;
+  color: #a78bfa;
+  margin-bottom: 2px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #3d3d5c;
+  background: #1e1e2e;
+  color: #f0f0f0;
+  font-size: 13px;
+  outline: none;
+  resize: vertical;
+}
+
+input:focus, textarea:focus {
+  border-color: #7c3aed;
+}
+
+.hint {
+  font-size: 11px;
+  color: #6b6b8a;
+}
+
+.hint code {
+  background: #2d2d44;
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #a78bfa;
+}
+
+.btn {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn.primary {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #6d28d9;
+}
+
+.btn.send {
+  background: #059669;
+  color: #fff;
+}
+
+.btn.send:hover {
+  background: #047857;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.status.success { color: #34d399; }
+.status.error { color: #f87171; }
+
+#participantList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.participant-card {
+  background: #1e1e2e;
+  border: 1px solid #3d3d5c;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.participant-card .p-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #a78bfa;
+}
+
+.participant-card .p-email {
+  font-size: 12px;
+  color: #6b6b8a;
+}
+
+.participant-card .p-role {
+  font-size: 11px;
+  color: #4b4b6a;
+  margin-top: 2px;
+}
+
+#progressBar {
+  width: 100%;
+  height: 8px;
+  background: #2d2d44;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: #7c3aed;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+#sendLog {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.log-entry {
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.log-entry.success {
+  background: #064e3b;
+  color: #34d399;
+}
+
+.log-entry.error {
+  background: #450a0a;
+  color: #f87171;
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1e1e2e;
+  border: 1px solid #3d3d5c;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn.danger {
+  background: #dc2626;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.btn.danger:hover {
+  background: #b91c1c;
+}
